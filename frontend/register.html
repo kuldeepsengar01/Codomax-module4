@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Register - BlogApp</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-gray-100 min-h-screen">
+
+    <nav class="bg-black text-white px-6 py-4">
+
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+
+            <a href="home.html"
+                class="text-xl font-bold">
+                BlogApp
+            </a>
+
+            <div class="flex gap-5">
+
+                <a href="home.html">Home</a>
+
+                <a href="login.html">Login</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <main class="flex justify-center items-center min-h-[85vh] px-4">
+
+        <div class="bg-white w-full max-w-md p-8 rounded-2xl shadow">
+
+            <h1 class="text-3xl font-bold text-center">
+                Create Account
+            </h1>
+
+            <p class="text-gray-500 text-center mt-2">
+                Join our blogging community
+            </p>
+
+
+            <form
+                onsubmit="registerUser(event)"
+                class="mt-8 space-y-4">
+
+
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Full Name"
+                    class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-black"
+                    required>
+
+
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="Email"
+                    class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-black"
+                    required>
+
+
+                <input
+                    id="mobile"
+                    type="text"
+                    placeholder="Mobile Number"
+                    class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-black"
+                    required>
+
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Password"
+                    class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-black"
+                    required>
+
+
+                <button
+                    type="submit"
+                    class="w-full bg-black text-white p-3 rounded-lg hover:bg-gray-800">
+
+                    Register
+
+                </button>
+
+            </form>
+
+
+            <p class="text-center mt-6 text-gray-600">
+
+                Already have an account?
+
+                <a href="login.html"
+                    class="font-bold text-black">
+
+                    Login
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

@@ -16,7 +16,7 @@ import CreateBlog from '../Pages/CreateBlog'
 import Profile from '../Pages/Profile'
 
 
-// ================= PROTECTED ROUTE =================
+
 
 const ProtectedRoute = () => {
 

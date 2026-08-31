@@ -1,91 +1,179 @@
-const BlogModel = require('../models/blog.mdel');
-
-
+const BlogModel = require('../models/blog.mdel'); 
 async function CreateBlog(req, res) {
 
-    try {
+try {
 
-        const { title, content } = req.body;
+    const { title, content } = req.body;
 
-        // Check fields
-        if (!title || !content) {
-            return res.status(400).json({
-                message: 'Title and Content Required'
-            });
-        }
-
-        // Create Blog
-        const blog = await BlogModel.create({
-            title,
-            content,
-            author: req.user.id
-        });
-
-        return res.status(201).json({
-            message: 'Blog Created Successfully',
-            blog
-        });
-
-    } catch (error) {
-
-        console.log('CREATE BLOG ERROR:', error);
-
-        return res.status(500).json({
-            message: error.message
+    if (!title || !content) {
+        return res.status(400).json({
+            message: 'Title and Content Required'
         });
     }
+
+    const blog = await BlogModel.create({
+        title,
+        content,
+        author: req.user.id
+    });
+
+    return res.status(201).json({
+        message: 'Blog Created Successfully',
+        blog
+    });
+
+} catch (error) {
+
+    console.log('CREATE BLOG ERROR:', error);
+
+    return res.status(500).json({
+        message: error.message
+    });
 }
 
+}
 
 async function getAllBlogs(req, res) {
-    try {
+try {
 
-        const blogs = await BlogModel
-            .find()
-            .populate('author', 'name email');
+    const blogs = await BlogModel
+        .find()
+        .populate('author', 'name email');
 
-        return res.status(200).json({
-            message: 'Fetched Blogs Successfully',
-            blogs
-        });
+    return res.status(200).json({
+        message: 'Fetched Blogs Successfully',
+        blogs
+    });
 
-    } catch (error) {
+} catch (error) {
 
-        return res.status(500).json({
-            message: error.message
-        });
-    }
+    return res.status(500).json({
+        message: error.message
+    });
+}
+
 }
 
 async function getUserBlog(req, res) {
 
-    try {
+try {
 
-        const { id } = req.params;
+    const { id } = req.params;
 
-        const blogs = await BlogModel.find({
+    const blogs = await BlogModel
+        .find({
             author: id
-        });
+        })
+        .populate('author', 'name email');
 
-        return res.status(200).json({
-            message: 'User Blogs Fetched Successfully',
-            blogs
-        });
+    return res.status(200).json({
+        message: 'User Blogs Fetched Successfully',
+        blogs
+    });
 
-    } catch (error) {
+} catch (error) {
 
-        console.log('GET USER BLOGS ERROR:', error);
+    console.log('GET USER BLOGS ERROR:', error);
 
-        return res.status(500).json({
-            message: error.message
-        });
-    }
+    return res.status(500).json({
+        message: error.message
+    });
 }
 
+}
+
+async function updateBlog(req, res) {
+
+try {
+
+    const { id } = req.params;
+    const { title, content } = req.body;
+
+    // Find Blog
+    const blog = await BlogModel.findById(id);
+
+    if (!blog) {
+        return res.status(404).json({
+            message: 'Blog Not Found'
+        });
+    }
+
+    // Check Blog Owner
+    if (blog.author.toString() !== req.user.id) {
+        return res.status(403).json({
+            message: 'You are not authorized to update this blog'
+        });
+    }
+
+    // Update fields
+    if (title) {
+        blog.title = title;
+    }
+
+    if (content) {
+        blog.content = content;
+    }
+
+    await blog.save();
+
+    return res.status(200).json({
+        message: 'Blog Updated Successfully',
+        blog
+    });
+
+} catch (error) {
+
+    console.log('UPDATE BLOG ERROR:', error);
+
+    return res.status(500).json({
+        message: error.message
+    });
+}
+}
+
+async function deleteBlog(req, res) {
+
+try {
+
+    const { id } = req.params;
+
+    // Find Blog
+    const blog = await BlogModel.findById(id);
+
+    if (!blog) {
+        return res.status(404).json({
+            message: 'Blog Not Found'
+        });
+    }
+
+    if (blog.author.toString() !== req.user.id) {
+        return res.status(403).json({
+            message: 'You are not authorized to delete this blog'
+        });
+    }
+
+    // Delete Blog
+    await BlogModel.findByIdAndDelete(id);
+
+    return res.status(200).json({
+        message: 'Blog Deleted Successfully'
+    });
+
+} catch (error) {
+
+    console.log('DELETE BLOG ERROR:', error);
+
+    return res.status(500).json({
+        message: error.message
+    });
+}
+
+}
 
 module.exports = {
-    CreateBlog,
-    getAllBlogs,
-    getUserBlog
+CreateBlog,
+getAllBlogs,
+getUserBlog,
+updateBlog,
+deleteBlog
 };
-

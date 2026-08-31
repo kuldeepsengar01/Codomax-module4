@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Home - BlogApp</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-gray-100 min-h-screen">
+
+
+    <nav class="bg-black text-white px-6 py-4">
+
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+
+            <a href="home.html"
+                class="text-xl font-bold">
+
+                BlogApp
+
+            </a>
+
+
+            <div class="flex gap-5 items-center">
+
+                <a href="home.html">
+                    Home
+                </a>
+
+                <a href="createblog.html">
+                    Create Blog
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <main class="max-w-6xl mx-auto px-5 py-10">
+
+        <div class="mb-10">
+
+            <h1 class="text-4xl font-bold">
+                Latest Blogs
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Read blogs from our community
+            </p>
+
+        </div>
+
+
+        <div
+            id="blogsContainer"
+            class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        </div>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+    <script>
+        getAllBlogs();
+    </script>
+
+</body>
+
+</html>
